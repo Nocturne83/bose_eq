@@ -32,6 +32,25 @@ Result: mode change works, EQ change works, settings restored.
 
 No Bose cloud login was needed.
 
+## 14 December 2026 – listening test (`listen_test.py`)
+
+Start state: Quiet, live level 0, spatial off, wind off, ANC on, EQ Bass +5 / Mid +2 / Treble +4 (owner changed the EQ in the Bose app since 2 Nov). Voice prompts are off, so no announcements played (expected).
+
+| Step | Written and read back | Heard |
+| --- | --- | --- |
+| 1 Quiet | yes | "Background noise gone" (already in Quiet: no real change) |
+| 2 Aware | yes | "Hear background noise": **mode switch audible** |
+| 3 Aware + live level 0 (max cancelling) | yes | "Not much change?": **not applied in Aware** |
+| 4 Spatial head tracking (Aware) | yes | "It's quiet, music quality is good": inconclusive |
+| 5 EQ Bass +10 / Treble −10 | yes | "Not sure": inconclusive |
+
+Restored: YES.
+
+Conclusions so far:
+- Mode switching works audibly from Windows.
+- Live register [31.10] is stored but does not seem to apply in the Aware preset on firmware 10.12.
+- EQ and spatial need an A/B test (`ab_test.py`) to judge by ear.
+
 ## Not tested yet
 
 Noise level 0–10, wind block, spatial audio and custom modes (all via AudioSettings 31.10 or ModeConfig 31.6), voice prompts on/off, shortcut button, auto-pause, multipoint.
