@@ -63,9 +63,29 @@ Conclusions so far:
 
 Updated conclusions: mode and EQ changes are audible. The live noise level may need a second write or a combined change; `ab_test.py` sections D and E test this.
 
+## 14 December 2026 – A/B test (`ab_test.py`)
+
+Each setting flipped every 4 s, 3 times.
+
+| Section | Heard |
+| --- | --- |
+| A EQ flat ↔ +10/0/−10 | "Audible difference" |
+| B Quiet: ANC off ↔ on | "There is a difference" |
+| C Quiet: level 0 ↔ 10 | "Clear difference"; at level 0 a podcast on the phone speaker was inaudible |
+| D Aware: level 0 ↔ 10 | "Clear difference" |
+| E Quiet: spatial off ↔ head | "Some difference", hard to judge while reading the screen |
+
+Restored: YES.
+
+**Conclusions (replace the earlier ones):**
+- Mode, EQ, ANC on/off and the noise level are all audible from Windows, in Quiet and in Aware.
+- After a mode switch the headphones apply the mode's own noise setting shortly afterwards, which overwrote a single write sent 1.5 s after the switch (listening test step 3). Hush must re-send live settings 2–3 s after a mode switch and check them by reading back.
+- Spatial audio probably works; not confirmed by ear (owner doesn't normally use it).
+- The "Hush custom mode" fallback is not needed.
+
 ## Not tested yet
 
-Noise level 0–10, wind block, spatial audio and custom modes (all via AudioSettings 31.10 or ModeConfig 31.6), voice prompts on/off, shortcut button, auto-pause, multipoint.
+Wind block by ear, spatial audio by ear (confirmed only as stored), custom modes (ModeConfig 31.6), voice prompts on/off, shortcut button, auto-off, auto-pause, multipoint.
 
 ## Design notes from the tests
 
