@@ -51,6 +51,18 @@ Conclusions so far:
 - Live register [31.10] is stored but does not seem to apply in the Aware preset on firmware 10.12.
 - EQ and spatial need an A/B test (`ab_test.py`) to judge by ear.
 
+### Second run, same day
+
+| Step | Heard |
+| --- | --- |
+| 1 Quiet | "No audible background noises" |
+| 2 Aware | "Hear background noises": mode switch audible again |
+| 3 Aware + live level 0 | "No audible difference": confirmed, not applied |
+| 4 Spatial head tracking (same level 0 sent again) | "Background noise barely audible, seems to be some effect": possibly the level applied on the second write |
+| 5 EQ Bass +10 / Treble −10 | "**Yes, lots of bass, almost no treble**": **EQ change audible** |
+
+Updated conclusions: mode and EQ changes are audible. The live noise level may need a second write or a combined change; `ab_test.py` sections D and E test this.
+
 ## Not tested yet
 
 Noise level 0–10, wind block, spatial audio and custom modes (all via AudioSettings 31.10 or ModeConfig 31.6), voice prompts on/off, shortcut button, auto-pause, multipoint.

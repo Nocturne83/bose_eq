@@ -10,6 +10,8 @@ Sections:
   A. EQ: FLAT (0/0/0)  <->  BASS HEAVY (Bass +10, Mid 0, Treble -10)
   B. In Quiet mode: noise cancelling OFF  <->  ON   (the most obvious one)
   C. In Quiet mode: noise level 0 (most cancelling)  <->  10 (least)
+  D. In Aware mode: noise level 0 (most cancelling)  <->  10 (least)
+  E. In Quiet mode: spatial audio OFF  <->  ON (head tracking)
 
 After each section it asks what you heard. At the end it restores your
 original mode, live settings and EQ, and checks them. Ctrl+C stops early
@@ -181,6 +183,22 @@ def main():
         flip("MOST cancelling (level 0)", lambda: set_live(link, 0, 0, 0, 1),
              "LEAST cancelling (level 10)", lambda: set_live(link, 10, 0, 0, 1))
         ask_heard("C Quiet: level 0 <-> 10", notes)
+
+        print("\n[D] Switching to Aware mode, then noise level MOST <-> LEAST cancelling")
+        link.ask(MODE, OP_START, bytes([1, 0]))
+        time.sleep(1.5)
+        flip("MOST cancelling (level 0)", lambda: set_live(link, 0, 0, 0, 1),
+             "LEAST cancelling (level 10)", lambda: set_live(link, 10, 0, 0, 1))
+        ask_heard("D Aware: level 0 <-> 10", notes)
+
+        print("\n[E] Back to Quiet, then spatial audio OFF <-> ON (head tracking)")
+        print("    Listen for: music inside your head (OFF) vs around you, like speakers")
+        print("    in a room (ON). With ON, turn your head: the music should stay in place.")
+        link.ask(MODE, OP_START, bytes([0, 0]))
+        time.sleep(1.5)
+        flip("SPATIAL OFF", lambda: set_live(link, 0, 0, 0, 1),
+             "SPATIAL ON (head tracking)", lambda: set_live(link, 0, 2, 0, 1))
+        ask_heard("E Quiet: spatial off <-> on", notes)
     except KeyboardInterrupt:
         print("\nStopped early.")
     finally:
